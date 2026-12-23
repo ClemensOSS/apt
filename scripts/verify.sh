@@ -14,7 +14,9 @@ gpgv --keyring "$PWD/archive.gpg" "$suite/Release.gpg" "$suite/Release"
 sed -e '1,/^Signed-By:/d' -e 's/^  //' -e 's/^\.$//' "$site/clemensoss.sources" | cmp - "$site/clemensoss.asc"
 grep -Fxq 'URIs: https://clemensoss.github.io/apt/' "$site/clemensoss.sources"
 sed "s|^URIs: .*|URIs: file:$site/|" "$site/clemensoss.sources" > test.sources
+touch status
 options=(
+	-o "Dir::State::status=$PWD/status"
 	-o "Dir::Etc::sourcelist=$PWD/test.sources"
 	-o Dir::Etc::sourceparts=-
 	-o "Dir::Etc::preferences=$site/clemensoss.pref"
