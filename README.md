@@ -9,7 +9,12 @@ and under `/usr/share/doc/<package>/copyright` after installation.
 ## Available packages
 
 <!-- packages -->
-<p>No packages have been published yet.</p>
+<table>
+<thead><tr><th>Package</th><th>Version</th><th>Arch</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>opentvviewer</td><td>0.5.2</td><td>amd64</td><td>cross-platform digital television viewer</td></tr>
+</tbody>
+</table>
 <!-- /packages -->
 
 The list shows the latest published version of each package. Click the
