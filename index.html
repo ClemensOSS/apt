@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ClemensOSS · Debian packages</title>
+	<style>
+		:root { color-scheme: light dark; --accent: light-dark(#086252, #6de5c6); }
+		body { max-width: 52rem; margin: auto; padding: 3rem 5%; font: 1.05rem/1.6 system-ui, sans-serif; }
+		header, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+		header { padding-bottom: 1rem; border-bottom: 1px solid #87959766; }
+		header strong, a { color: var(--accent); }
+		h1 { margin: 2rem 0 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; letter-spacing: -.04em; }
+		h2 { margin: 2rem 0 .4rem; font-size: 1.3rem; }
+		pre { background: #102427; color: #e2fbf6; padding: 1.2rem; border-radius: .6rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; }
+		code { overflow-wrap: anywhere; }
+		footer { margin-top: 3rem; font-size: .95rem; }
+	</style>
+</head>
+<body>
+	<header><strong>ClemensOSS</strong><a href="https://github.com/ClemensOSS/apt">Archive on GitHub</a></header>
+	<main>
+		<h1>Debian packages</h1>
+		<p>Signed binaries and matching sources for Debian 13 (Trixie) on amd64.
+		Add the repository once to get package updates through APT.</p>
+		<h2>1. Add the repository</h2>
+		<p>The <a href="clemensoss.sources">source file</a> includes the
+		<a href="clemensoss.asc">signing key</a>. Check the fingerprint against
+		a trusted copy before installing.</p>
+		<p><code>0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD</code></p>
+		<pre><code>(
+  set -e
+  sudo apt update
+  sudo apt install ca-certificates curl
+  work=$(mktemp -d)
+  cd "$work"
+  curl -fsSLO https://clemensoss.github.io/apt/clemensoss.sources
+  echo '997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654  clemensoss.sources' | sha256sum -c -
+  sudo install -m 0644 clemensoss.sources /etc/apt/sources.list.d/clemensoss.sources
+  sudo apt update
+)</code></pre>
+		<h2>2. Install a package</h2>
+		<p>Choose a package from the <a href="dists/trixie/main/binary-amd64/Packages">binary index</a>.
+		For example, to watch and record live TV with OpenTVViewer, run</p>
+		<pre><code>sudo apt install opentvviewer
+opentv-viewer</code></pre>
+		<h2>Updates and sources</h2>
+		<p>Use <code>sudo apt update</code> and <code>sudo apt upgrade</code> as usual.
+		To download the source for a package, use <code>apt source</code> with its name.</p>
+		<pre><code>apt-cache policy opentvviewer
+apt source opentvviewer</code></pre>
+		<h2>Removal</h2>
+		<p>Remove a package with <code>sudo apt remove opentvviewer</code>.
+		To stop updates for <strong>all</strong> ClemensOSS packages, remove the source file.</p>
+		<pre><code>sudo rm /etc/apt/sources.list.d/clemensoss.sources
+sudo apt update</code></pre>
+	</main>
+	<footer>
+		<a href="dists/trixie/InRelease">Signed release</a>
+		<a href="dists/trixie/main/source/Sources">Source index</a>
+		<a href="https://github.com/ClemensOSS/apt/issues">Report a packaging issue</a>
+	</footer>
+</body>
+</html>
