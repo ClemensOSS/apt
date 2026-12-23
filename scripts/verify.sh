@@ -27,7 +27,7 @@ options=(
 apt-get "${options[@]}" update
 while read -r package
 do
-	apt-cache "${options[@]}" policy "$package" | grep -E '^[[:space:]]+100 file:'
+	apt-cache "${options[@]}" policy "$package" | grep -E '^[[:space:]]+200 file:'
 	apt-get "${options[@]}" download "$package"
 	apt-get "${options[@]}" source --download-only "$package"
 done < <(awk '/^Package: / {print $2}' "$suite/main/binary-amd64/Packages" | LC_ALL=C sort -u)

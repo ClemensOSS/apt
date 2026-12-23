@@ -37,7 +37,7 @@
 		a trusted copy before installing.</p>
 		<p><code>0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD</code></p>
 		<p>The checksum check stops installation if the downloaded file differs from the expected copy.
-		The <a href="clemensoss.pref">APT preference</a> gives ClemensOSS priority <strong>100</strong>,
+		The <a href="clemensoss.pref">APT preference</a> gives ClemensOSS priority <strong>200</strong>,
 		below Debian’s usual <strong>500</strong>. APT normally prefers Debian when both offer a package.
 		If the source is already installed, run just the <code>printf</code> and <code>sudo apt update</code> commands.</p>
 		<pre><code>(
@@ -49,7 +49,7 @@
   curl -fsSLO https://clemensoss.github.io/apt/clemensoss.sources
   echo '997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654  clemensoss.sources' | sha256sum -c -
   sudo install -m 0644 clemensoss.sources /etc/apt/sources.list.d/clemensoss.sources
-  printf '%s\n' 'Package: *' 'Pin: release o=ClemensOSS' 'Pin-Priority: 100' | sudo tee /etc/apt/preferences.d/clemensoss.pref >/dev/null
+  printf '%s\n' 'Package: *' 'Pin: release o=ClemensOSS' 'Pin-Priority: 200' | sudo tee /etc/apt/preferences.d/clemensoss.pref >/dev/null
   sudo apt update
 )</code></pre>
 		<h2>2. Install a package</h2>
