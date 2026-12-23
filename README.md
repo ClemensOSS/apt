@@ -12,8 +12,8 @@ and under `/usr/share/doc/<package>/copyright` after installation.
 <table>
 <thead><tr><th>Suite</th><th>Package</th><th>Version</th><th>Arch</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>Trixie</td><td>opentvviewer</td><td>0.5.2</td><td>amd64</td><td>cross-platform digital television viewer</td></tr>
-<tr><td>Sid</td><td>opentvviewer</td><td>0.5.2+sid1</td><td>amd64</td><td>cross-platform digital television viewer</td></tr>
+<tr><td>Trixie</td><td>opentvviewer</td><td>0.5.3</td><td>amd64</td><td>cross-platform digital television viewer</td></tr>
+<tr><td>Sid</td><td>opentvviewer</td><td>0.5.3+sid1</td><td>amd64</td><td>cross-platform digital television viewer</td></tr>
 </tbody>
 </table>
 <!-- /packages -->
