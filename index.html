@@ -24,7 +24,7 @@
 	<header><strong>ClemensOSS</strong><a href="https://github.com/ClemensOSS/apt">Archive on GitHub</a></header>
 	<main>
 		<h1>Debian packages</h1>
-		<p>Signed binaries and matching sources for Debian 13 (Trixie) on amd64.
+		<p>Signed binaries and matching sources for Debian 13 (Trixie) and Debian unstable (Sid) on amd64.
 		Add the repository once to get package updates through APT.</p>
 		<h2>Available packages</h2>
 		<div class="catalog">
@@ -32,7 +32,9 @@
 <!-- /packages -->
 		</div>
 		<h2>1. Add the repository</h2>
-		<p>The <a href="clemensoss.sources">source file</a> includes the
+		<p>Choose one suite. Keep <code>suite=trixie</code> for Debian 13 or use <code>suite=sid</code> for unstable.
+		Existing Trixie installations need no changes.
+		The <a href="clemensoss.sources">Trixie</a> and <a href="clemensoss-sid.sources">Sid</a> source files include the
 		<a href="clemensoss.asc">signing key</a>. Check the fingerprint against
 		a trusted copy before installing.</p>
 		<p><code>0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD</code></p>
@@ -46,9 +48,18 @@
   sudo apt install ca-certificates curl
   work=$(mktemp -d)
   cd "$work"
-  curl -fsSLO https://clemensoss.github.io/apt/clemensoss.sources
-  echo '997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654  clemensoss.sources' | sha256sum -c -
-  sudo install -m 0644 clemensoss.sources /etc/apt/sources.list.d/clemensoss.sources
+  # Choose one suite. Change trixie to sid for Debian unstable.
+  suite=trixie
+  case "$suite" in
+    trixie) file=clemensoss.sources
+            checksum=997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654 ;;
+    sid)    file=clemensoss-sid.sources
+            checksum=3ada532e3403da5abab06c8208563b79c6820553cbb7092acbbf8eae1e395325 ;;
+    *) exit 1 ;;
+  esac
+  curl -fsSLO "https://clemensoss.github.io/apt/$file"
+  echo "$checksum  $file" | sha256sum -c -
+  sudo install -m 0644 "$file" /etc/apt/sources.list.d/clemensoss.sources
   printf '%s\n' 'Package: *' 'Pin: release o=ClemensOSS' 'Pin-Priority: 200' | sudo tee /etc/apt/preferences.d/clemensoss.pref >/dev/null
   sudo apt update
 )</code></pre>
@@ -69,8 +80,10 @@ sudo apt install "$package"</code></pre>
 sudo apt update</code></pre>
 	</main>
 	<footer>
-		<a href="dists/trixie/InRelease">Signed release</a>
-		<a href="dists/trixie/main/source/Sources">Source index</a>
+		<a href="dists/trixie/InRelease">Trixie release</a>
+		<a href="dists/sid/InRelease">Sid release</a>
+		<a href="dists/trixie/main/source/Sources">Trixie sources</a>
+		<a href="dists/sid/main/source/Sources">Sid sources</a>
 		<a href="https://github.com/ClemensOSS/apt/issues">Report a packaging issue</a>
 	</footer>
 </body>
