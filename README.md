@@ -6,7 +6,16 @@ This archive distributes Debian packages from ClemensOSS projects. Each
 package has its own licence and copyright notices in its source archive
 and under `/usr/share/doc/<package>/copyright` after installation.
 
-## Install on Debian 13
+## Available packages
+
+<!-- packages -->
+<p>No packages have been published yet.</p>
+<!-- /packages -->
+
+The list shows the latest published version of each package. Click the
+binary index above to see all available versions.
+
+## Add the repository on Debian 13
 
 For Debian 13 (Trixie) on **amd64**, add the ClemensOSS repository once.
 The source file includes its signing key. These commands check the file
@@ -23,36 +32,56 @@ before installing it and leave your existing Debian sources in place.
   echo '997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654  clemensoss.sources' | sha256sum -c -
   sudo install -m 0644 clemensoss.sources /etc/apt/sources.list.d/clemensoss.sources
   sudo apt update
-  sudo apt install opentvviewer
 )
 ```
 
-Launch **OpenTVViewer** from the applications menu or run `opentv-viewer`.
-The same package includes `opentv-inspector`. Updates arrive through the
-normal `sudo apt update` and `sudo apt upgrade` commands.
+## Install a package
 
-<details>
-<summary>Check the signing key, download source or remove the package</summary>
+Choose a name from [Available packages](#available-packages). The commands
+below use **OpenTVViewer as an example**. Substitute the package you want.
+
+```sh
+package=opentvviewer
+apt-cache policy "$package"
+sudo apt install "$package"
+```
+
+All installed packages receive updates through the usual Debian commands.
+
+```sh
+sudo apt update
+sudo apt upgrade
+```
+
+To download and unpack the selected package’s source in the current directory, run
+
+```sh
+apt source "$package"
+```
+
+To uninstall only the selected package, run
+
+```sh
+sudo apt remove "$package"
+```
+
+## Verify or remove the repository
 
 The [ClemensOSS archive key](https://clemensoss.github.io/apt/clemensoss.asc)
 has primary fingerprint `0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD`.
-To inspect it with GnuPG and download the corresponding source, run
+Compare it against a trusted copy using GnuPG.
 
 ```sh
 curl -fsSL https://clemensoss.github.io/apt/clemensoss.asc | gpg --show-keys --fingerprint
-apt-cache policy opentvviewer
-apt source opentvviewer
 ```
 
-To remove OpenTVViewer, run `sudo apt remove opentvviewer`. Only remove the
-shared repository if you no longer want updates for **any** ClemensOSS package.
+Removing the source stops updates for **all** ClemensOSS packages.
+Installed packages remain on your system.
 
 ```sh
 sudo rm /etc/apt/sources.list.d/clemensoss.sources
 sudo apt update
 ```
-
-</details>
 
 ## Publish another package
 

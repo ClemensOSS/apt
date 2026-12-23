@@ -14,6 +14,9 @@
 		h2 { margin: 2rem 0 .4rem; font-size: 1.3rem; }
 		pre { background: #102427; color: #e2fbf6; padding: 1.2rem; border-radius: .6rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; }
 		code { overflow-wrap: anywhere; }
+		table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+		td, th { text-align: left; padding: .5rem; border-bottom: 1px solid #87959766; }
+		.catalog { overflow-x: auto; }
 		footer { margin-top: 3rem; font-size: .95rem; }
 	</style>
 </head>
@@ -23,6 +26,11 @@
 		<h1>Debian packages</h1>
 		<p>Signed binaries and matching sources for Debian 13 (Trixie) on amd64.
 		Add the repository once to get package updates through APT.</p>
+		<h2>Available packages</h2>
+		<div class="catalog">
+<!-- packages -->
+<!-- /packages -->
+		</div>
 		<h2>1. Add the repository</h2>
 		<p>The <a href="clemensoss.sources">source file</a> includes the
 		<a href="clemensoss.asc">signing key</a>. Check the fingerprint against
@@ -40,17 +48,17 @@
   sudo apt update
 )</code></pre>
 		<h2>2. Install a package</h2>
-		<p>Choose a package from the <a href="dists/trixie/main/binary-amd64/Packages">binary index</a>.
-		For example, to watch and record live TV with OpenTVViewer, run</p>
-		<pre><code>sudo apt install opentvviewer
-opentv-viewer</code></pre>
+		<p>Use any package name from the list above. These commands use
+		<strong>OpenTVViewer as an example</strong>.</p>
+		<pre><code>package=opentvviewer
+apt-cache policy "$package"
+sudo apt install "$package"</code></pre>
 		<h2>Updates and sources</h2>
 		<p>Use <code>sudo apt update</code> and <code>sudo apt upgrade</code> as usual.
-		To download the source for a package, use <code>apt source</code> with its name.</p>
-		<pre><code>apt-cache policy opentvviewer
-apt source opentvviewer</code></pre>
+		To download the source for the selected package, run</p>
+		<pre><code>apt source "$package"</code></pre>
 		<h2>Removal</h2>
-		<p>Remove a package with <code>sudo apt remove opentvviewer</code>.
+		<p>Remove a package with <code>sudo apt remove "$package"</code>.
 		To stop updates for <strong>all</strong> ClemensOSS packages, remove the source file.</p>
 		<pre><code>sudo rm /etc/apt/sources.list.d/clemensoss.sources
 sudo apt update</code></pre>

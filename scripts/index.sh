@@ -13,6 +13,7 @@ then
 	fi
 	cp -R pool site/
 fi
+python3 scripts/catalog.py site/index.html
 cd site
 mkdir -p pool
 suite=dists/trixie
