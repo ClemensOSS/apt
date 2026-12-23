@@ -23,8 +23,16 @@ binary index above to see all available versions.
 ## Add the repository on Debian 13
 
 For Debian 13 (Trixie) on **amd64**, add the ClemensOSS repository once.
-The source file includes its signing key. These commands check the file
-before installing it and leave your existing Debian sources in place.
+The source file includes its signing key. The `sha256sum` line checks the
+download against the expected checksum. If it differs, the commands stop
+before installing the file. Verify the key fingerprint independently.
+
+The [APT preference](https://clemensoss.github.io/apt/clemensoss.pref) below
+gives ClemensOSS **priority 100**, below Debian’s usual **500**. When both
+archives offer a package, APT normally prefers Debian. If the repository
+is already installed, start at the `printf` line and run `sudo apt update`.
+See [Debian’s pinning rules](https://manpages.debian.org/trixie/apt/apt_preferences.5.en.html)
+for custom priorities and target releases.
 
 ```sh
 (
@@ -36,6 +44,7 @@ before installing it and leave your existing Debian sources in place.
   curl -fsSLO https://clemensoss.github.io/apt/clemensoss.sources
   echo '997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654  clemensoss.sources' | sha256sum -c -
   sudo install -m 0644 clemensoss.sources /etc/apt/sources.list.d/clemensoss.sources
+  printf '%s\n' 'Package: *' 'Pin: release o=ClemensOSS' 'Pin-Priority: 100' | sudo tee /etc/apt/preferences.d/clemensoss.pref >/dev/null
   sudo apt update
 )
 ```
@@ -84,7 +93,7 @@ Removing the source stops updates for **all** ClemensOSS packages.
 Installed packages remain on your system.
 
 ```sh
-sudo rm /etc/apt/sources.list.d/clemensoss.sources
+sudo rm /etc/apt/sources.list.d/clemensoss.sources /etc/apt/preferences.d/clemensoss.pref
 sudo apt update
 ```
 

@@ -3,7 +3,7 @@ set -euo pipefail
 export LC_ALL=C
 
 mkdir site
-cp clemensoss.asc clemensoss.sources index.html site/
+cp clemensoss.asc clemensoss.sources clemensoss.pref index.html site/
 if [[ -d pool ]]
 then
 	if [[ -n $(find pool -type l -print -quit) ]]

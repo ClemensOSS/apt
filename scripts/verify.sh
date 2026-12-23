@@ -6,7 +6,7 @@ site=$(realpath site)
 temporary=$(mktemp -d)
 trap 'rm -rf "$temporary"' EXIT
 cd "$temporary"
-mkdir -p lists/partial cache/archives/partial
+mkdir -p lists/partial cache/archives/partial preferences.d
 gpg --dearmor < "$site/clemensoss.asc" > archive.gpg
 suite="$site/dists/trixie"
 gpgv --keyring "$PWD/archive.gpg" "$suite/InRelease"
@@ -17,6 +17,8 @@ sed "s|^URIs: .*|URIs: file:$site/|" "$site/clemensoss.sources" > test.sources
 options=(
 	-o "Dir::Etc::sourcelist=$PWD/test.sources"
 	-o Dir::Etc::sourceparts=-
+	-o "Dir::Etc::preferences=$site/clemensoss.pref"
+	-o "Dir::Etc::preferencesparts=$PWD/preferences.d"
 	-o "Dir::State::lists=$PWD/lists"
 	-o "Dir::Cache=$PWD/cache"
 	-o Acquire::Languages=none
@@ -25,6 +27,7 @@ options=(
 apt-get "${options[@]}" update
 while read -r package
 do
+	apt-cache "${options[@]}" policy "$package" | grep -E '^[[:space:]]+100 file:'
 	apt-get "${options[@]}" download "$package"
 	apt-get "${options[@]}" source --download-only "$package"
 done < <(awk '/^Package: / {print $2}' "$suite/main/binary-amd64/Packages" | LC_ALL=C sort -u)
