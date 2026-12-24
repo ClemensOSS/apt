@@ -1,0 +1,22 @@
+Types: deb deb-src
+URIs: https://clemensoss.github.io/apt/
+Suites: trixie
+Components: main contrib non-free
+Architectures: amd64
+Signed-By:
+  -----BEGIN PGP PUBLIC KEY BLOCK-----
+  .
+  mDMEayvjBRYJKwYBBAHaRw8BAQdAYGOS4J3vxeIC+Ktwfdj8IVCce6rqeOEd7LSJ
+  GIUxHn20GUNsZW1lbnNPU1MgRGViaWFuIEFyY2hpdmWIkwQTFgoAOwIbAQULCQgH
+  AgYVCgkICwIEFgIDAQIeAQIXgBYhBANI3NUTqOsaBoKUpg2Te+izMxz9BQJrK+OW
+  AhkBAAoJEA2Te+izMxz9wR0BAMnvtdxiSimKaA8lqBTHdmKmEQIUgx240H14Kf+q
+  cyhpAP4iklieOEj2SOyoK++pSG3RZazcagXT+/kjythTodtmALgzBGsr4wUWCSsG
+  AQQB2kcPAQEHQNmLJZpBSOLkrfkX36ItkKVxEHHxaXxP53nMM/1uu8F2iPUEGBYK
+  ACYWIQQDSNzVE6jrGgaClKYNk3voszMc/QUCayvjBQIbAgUJA8JnAACBCRANk3vo
+  szMc/XYgBBkWCgAdFiEE/63UXvHSFuw9O+kv5SC0kHLGZnsFAmsr4wUACgkQ5SC0
+  kHLGZntfTgEA9I82rYhQL6FwArRxxb+YQ+qJGMwOeorE/rcFZ/u6dGMBAN7bVwx9
+  ascPoKjeWfPq6SgeUMfyMBxIhCCX+9IrsxAEbfYA/33y6XTI7dNEjEl+By437Zwe
+  4lThHrU1aj6aS/QA9nCnAP9mUHYk3jJMTGkNT9ZvI1L4mrzINHj3BTCcYYPcuLgb
+  Bw==
+  =AgmU
+  -----END PGP PUBLIC KEY BLOCK-----

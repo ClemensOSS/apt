@@ -6,16 +6,18 @@ site=$(realpath site)
 temporary=$(mktemp -d)
 trap 'rm -rf "$temporary"' EXIT
 gpg --dearmor < "$site/clemensoss.asc" > "$temporary/archive.gpg"
+# Older OpenTVViewer installation instructions pin the main-only file.
+sed 's/^Components: main contrib non-free$/Components: main/' "$site/clemensoss-trixie.sources" | cmp - "$site/clemensoss.sources"
 for name in trixie sid
 do
 	mkdir "$temporary/$name"
 	cd "$temporary/$name"
-	config="$site/clemensoss.sources"
-	pool=pool/main
+	config="$site/clemensoss-trixie.sources"
+	pool=pool
 	if [[ "$name" == sid ]]
 	then
 		config="$site/clemensoss-sid.sources"
-		pool=pool/sid/main
+		pool=pool/sid
 	fi
 	grep -Fxq "Suites: $name" "$config"
 	mkdir -p lists/partial cache/archives/partial preferences.d
@@ -26,8 +28,13 @@ do
 	grep -Fxq 'URIs: https://clemensoss.github.io/apt/' "$config"
 	sed "s|^URIs: .*|URIs: file:$site/|" "$config" > test.sources
 	grep -Fxq "Codename: $name" "$suite/Release"
-	awk -v prefix="$pool/" '/^(Filename|Directory): / && index($2,prefix)!=1 {exit 1}' \
-		"$suite/main/binary-amd64/Packages" "$suite/main/source/Sources"
+	components=$(sed -n 's/^Components: //p' "$config")
+	grep -Fxq "Components: $components" "$suite/Release"
+	for component in $components
+	do
+		awk -v prefix="$pool/$component/" '/^(Filename|Directory): / && index($2,prefix)!=1 {exit 1}' \
+			"$suite/$component/binary-amd64/Packages" "$suite/$component/source/Sources"
+	done
 	touch status
 	options=(
 		-o "Dir::State::status=$PWD/status"
@@ -43,8 +50,8 @@ do
 	apt-get "${options[@]}" update
 	while read -r package
 	do
-		apt-cache "${options[@]}" policy "$package" | grep -E "^[[:space:]]+200 file:.* $name/main "
+		apt-cache "${options[@]}" policy "$package" | grep -E "^[[:space:]]+200 file:.* $name/[^ ]+ "
 		apt-get "${options[@]}" download "$package"
 		apt-get "${options[@]}" source --download-only "$package"
-	done < <(awk '/^Package: / {print $2}' "$suite/main/binary-amd64/Packages" | LC_ALL=C sort -u)
+	done < <(awk '/^Package: / {print $2}' "$suite"/*/binary-amd64/Packages | LC_ALL=C sort -u)
 done

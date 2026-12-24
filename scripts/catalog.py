@@ -5,9 +5,10 @@ import subprocess
 import sys
 
 
-def latestPackages(suite, pool):
+def latestPackages(suite, root, config):
+	components = next(line.split()[1:] for line in Path(config).read_text().splitlines() if line.startswith("Components:"))
 	packages = {}
-	for path in sorted(Path(pool).rglob("*.deb")):
+	for path in sorted(path for component in components for path in (Path(root) / component).rglob("*.deb")):
 		fields = subprocess.check_output([
 			"dpkg-deb", "--show",
 			"--showformat=${Package}\\t${Version}\\t${Architecture}\\t${binary:Summary}",
@@ -20,7 +21,7 @@ def latestPackages(suite, pool):
 			if comparison.returncode == 1:
 				continue
 			comparison.check_returncode()
-		packages[name] = version, architecture, description
+		packages[name] = version, architecture, path.relative_to(root).parts[0], description
 	return [(suite, name, *packages[name]) for name in sorted(packages)]
 
 
@@ -29,7 +30,7 @@ def packageTable(rows):
 		return "<p>No packages have been published yet.</p>"
 	lines = [
 		"<table>",
-		"<thead><tr><th>Suite</th><th>Package</th><th>Version</th><th>Arch</th><th>Description</th></tr></thead>",
+		"<thead><tr><th>Suite</th><th>Package</th><th>Version</th><th>Arch</th><th>Component</th><th>Description</th></tr></thead>",
 		"<tbody>"
 	]
 	for row in rows:
@@ -45,7 +46,9 @@ def renderCatalog(path):
 	page = path.read_text()
 	before, rest = page.split(start)
 	_, after = rest.split(end)
-	path.write_text(before + start + "\n" + packageTable(latestPackages("Trixie", "pool/main") + latestPackages("Sid", "pool/sid/main")) + "\n" + end + after)
+	rows = latestPackages("Trixie", "pool", "clemensoss-trixie.sources")
+	rows.extend(latestPackages("Sid", "pool/sid", "clemensoss-sid.sources"))
+	path.write_text(before + start + "\n" + packageTable(rows) + "\n" + end + after)
 
 
 if __name__ == "__main__":
