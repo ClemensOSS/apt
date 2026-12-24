@@ -26,22 +26,22 @@
 		<h1>Debian packages</h1>
 		<p>Signed binaries and matching sources for Debian 13 (Trixie) and Debian unstable (Sid) on amd64.
 		Add the repository once to get package updates through APT.</p>
-		<h2>Available packages</h2>
+		<details><summary>Full package list, including dependencies</summary>
 		<div class="catalog">
 <!-- packages -->
 <!-- /packages -->
 		</div>
+		</details>
 		<h2>1. Add the repository</h2>
 		<p>Choose one suite. Keep <code>suite=trixie</code> for Debian 13 or use <code>suite=sid</code> for unstable.
-		Existing Trixie installations need no changes.
-		The <a href="clemensoss.sources">Trixie</a> and <a href="clemensoss-sid.sources">Sid</a> source files include the
+		The <a href="clemensoss-trixie.sources">Trixie</a> and <a href="clemensoss-sid.sources">Sid</a> source files include the
 		<a href="clemensoss.asc">signing key</a>. Check the fingerprint against
 		a trusted copy before installing.</p>
 		<p><code>0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD</code></p>
 		<p>The checksum check stops installation if the downloaded file differs from the expected copy.
 		The <a href="clemensoss.pref">APT preference</a> gives ClemensOSS priority <strong>200</strong>,
 		below Debian’s usual <strong>500</strong>. APT normally prefers Debian when both offer a package.
-		If the source is already installed, run just the <code>printf</code> and <code>sudo apt update</code> commands.</p>
+		Existing Trixie users can keep <code>main</code> for OpenTVViewer, MOK Watch and TBS. For fingerprint support add <code>contrib</code>. For the camera also add <code>non-free</code>. Rerun setup to enable all three on Trixie.</p>
 		<pre><code>(
   set -e
   sudo apt update
@@ -51,8 +51,8 @@
   # Choose one suite. Change trixie to sid for Debian unstable.
   suite=trixie
   case "$suite" in
-    trixie) file=clemensoss.sources
-            checksum=997730d72223e823389e9322ef133eefd9433a7c0a5edc5b10ff033264cc8654 ;;
+    trixie) file=clemensoss-trixie.sources
+            checksum=31606a18155bda5d8dd6306ba9284835f1d474dee4c63da1653e77eee63a2ded ;;
     sid)    file=clemensoss-sid.sources
             checksum=3ada532e3403da5abab06c8208563b79c6820553cbb7092acbbf8eae1e395325 ;;
     *) exit 1 ;;
@@ -64,8 +64,17 @@
   sudo apt update
 )</code></pre>
 		<h2>2. Install a package</h2>
-		<p>Use any package name from the list above. These commands use
-		<strong>OpenTVViewer as an example</strong>.</p>
+		<p>Set <code>package</code> to one name below. APT installs its dependencies.</p>
+		<ul>
+			<li><code>opentvviewer</code> — Digital TV viewer for Trixie and Sid.</li>
+			<li><code>mok-watch</code> — Optional Secure Boot certificate monitor for Trixie and Sid.</li>
+			<li><code>tbs6985-dkms</code> — TBS 6985 driver. Trixie needs backports. Sid is build-tested only.</li>
+			<li><code>pb16250-fingerprint</code> — Dell Pro 16 Plus, Trixie only. Downloads Broadcom's proprietary driver and firmware from Dell.</li>
+			<li><code>pb16250-camera</code> — Dell Pro 16 Plus, Trixie only. Requires backports kernel ≥ 7.3.4, Intel firmware and proprietary IPU6 libraries.</li>
+		</ul>
+		<p><strong>Before installing TBS or camera support</strong>, boot the required kernel with matching headers.
+		Follow the <a href="https://github.com/ClemensOSS/apt#install-a-package">hardware setup guide</a>
+		for backports, Secure Boot and device checks.</p>
 		<pre><code>package=opentvviewer
 apt-cache policy "$package"
 sudo apt install "$package"</code></pre>
@@ -82,7 +91,9 @@ sudo apt update</code></pre>
 	<footer>
 		<a href="dists/trixie/InRelease">Trixie release</a>
 		<a href="dists/sid/InRelease">Sid release</a>
-		<a href="dists/trixie/main/source/Sources">Trixie sources</a>
+		<a href="dists/trixie/main/source/Sources">Trixie main sources</a>
+		<a href="dists/trixie/contrib/source/Sources">Trixie contrib sources</a>
+		<a href="dists/trixie/non-free/source/Sources">Trixie non-free sources</a>
 		<a href="dists/sid/main/source/Sources">Sid sources</a>
 		<a href="https://github.com/ClemensOSS/apt/issues">Report a packaging issue</a>
 	</footer>
