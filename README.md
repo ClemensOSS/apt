@@ -161,7 +161,7 @@ sudo apt update
 <tr><td>Trixie</td><td>libpb16250-ipu6-bins</td><td>0~git20250627.30e8766-1</td><td>amd64</td><td>non-free</td><td>Intel IPU6 binary libraries for the PB16250 camera</td></tr>
 <tr><td>Trixie</td><td>libpb16250-ipu6-bins-dev</td><td>0~git20250627.30e8766-1</td><td>amd64</td><td>non-free</td><td>development files for the PB16250 Intel IPU6 libraries</td></tr>
 <tr><td>Trixie</td><td>mok-watch</td><td>0.1.5</td><td>amd64</td><td>main</td><td>monitor Secure Boot Machine Owner Keys and request re-enrollment</td></tr>
-<tr><td>Trixie</td><td>opentvviewer</td><td>0.5.3</td><td>amd64</td><td>main</td><td>cross-platform digital television viewer</td></tr>
+<tr><td>Trixie</td><td>opentvviewer</td><td>0.5.4</td><td>amd64</td><td>main</td><td>cross-platform digital television viewer</td></tr>
 <tr><td>Trixie</td><td>pb16250-camera</td><td>0.2.0</td><td>amd64</td><td>contrib</td><td>complete camera stack for the Dell Pro 16 Plus PB16250</td></tr>
 <tr><td>Trixie</td><td>pb16250-camera-pipewire</td><td>0.2.0</td><td>amd64</td><td>contrib</td><td>on-demand PB16250 camera provider for PipeWire</td></tr>
 <tr><td>Trixie</td><td>pb16250-fingerprint</td><td>0.2.0</td><td>amd64</td><td>contrib</td><td>fprintd integration for the Dell PB16250 ControlVault 3 Plus</td></tr>
@@ -173,8 +173,9 @@ sudo apt update
 <tr><td>Trixie</td><td>pb16250-ov05c10-cvs-dkms</td><td>0~git20261104.e52f5e8f1-1</td><td>amd64</td><td>main</td><td>PB16250 OV05C10 runtime power-management DKMS sources</td></tr>
 <tr><td>Trixie</td><td>tbs6985-dkms</td><td>0.1.6</td><td>all</td><td>main</td><td>DKMS driver for the TBS 6985 quad DVB-S/S2 PCIe card</td></tr>
 <tr><td>Sid</td><td>mok-watch</td><td>0.1.5</td><td>amd64</td><td>main</td><td>monitor Secure Boot Machine Owner Keys and request re-enrollment</td></tr>
-<tr><td>Sid</td><td>opentvviewer</td><td>0.5.3+sid1</td><td>amd64</td><td>main</td><td>cross-platform digital television viewer</td></tr>
+<tr><td>Sid</td><td>opentvviewer</td><td>0.5.4+sid1</td><td>amd64</td><td>main</td><td>cross-platform digital television viewer</td></tr>
 <tr><td>Sid</td><td>tbs6985-dkms</td><td>0.1.6</td><td>all</td><td>main</td><td>DKMS driver for the TBS 6985 quad DVB-S/S2 PCIe card</td></tr>
+<tr><td>Resolute</td><td>opentvviewer</td><td>0.5.4+resolute1</td><td>amd64</td><td>main</td><td>cross-platform digital television viewer</td></tr>
 </tbody>
 </table>
 <!-- /packages -->
