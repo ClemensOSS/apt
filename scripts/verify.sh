@@ -8,16 +8,15 @@ trap 'rm -rf "$temporary"' EXIT
 gpg --dearmor < "$site/clemensoss.asc" > "$temporary/archive.gpg"
 # Older OpenTVViewer installation instructions pin the main-only file.
 sed 's/^Components: main contrib non-free$/Components: main/' "$site/clemensoss-trixie.sources" | cmp - "$site/clemensoss.sources"
-for name in trixie sid
+for name in trixie sid resolute
 do
 	mkdir "$temporary/$name"
 	cd "$temporary/$name"
-	config="$site/clemensoss-trixie.sources"
+	config="$site/clemensoss-$name.sources"
 	pool=pool
-	if [[ "$name" == sid ]]
+	if [[ "$name" != trixie ]]
 	then
-		config="$site/clemensoss-sid.sources"
-		pool=pool/sid
+		pool="pool/$name"
 	fi
 	grep -Fxq "Suites: $name" "$config"
 	mkdir -p lists/partial cache/archives/partial preferences.d

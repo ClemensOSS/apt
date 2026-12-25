@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>ClemensOSS · Debian packages</title>
+	<title>ClemensOSS · Debian and Ubuntu packages</title>
 	<style>
 		:root { color-scheme: light dark; --accent: light-dark(#086252, #6de5c6); }
 		body { max-width: 52rem; margin: auto; padding: 3rem 5%; font: 1.05rem/1.6 system-ui, sans-serif; }
@@ -23,8 +23,8 @@
 <body>
 	<header><strong>ClemensOSS</strong><a href="https://github.com/ClemensOSS/apt">Archive on GitHub</a></header>
 	<main>
-		<h1>Debian packages</h1>
-		<p>Signed binaries and matching sources for Debian 13 (Trixie) and Debian unstable (Sid) on amd64.
+		<h1>Debian and Ubuntu packages</h1>
+		<p>Signed binaries and matching sources for Debian 13 (Trixie), Debian unstable (Sid) and Ubuntu 26.04 LTS (Resolute) on amd64.
 		Add the repository once to get package updates through APT.</p>
 		<details><summary>Full package list, including dependencies</summary>
 		<div class="catalog">
@@ -34,13 +34,14 @@
 		</details>
 		<h2>1. Add the repository</h2>
 		<p>Choose one suite. Keep <code>suite=trixie</code> for Debian 13 or use <code>suite=sid</code> for unstable.
-		The <a href="clemensoss-trixie.sources">Trixie</a> and <a href="clemensoss-sid.sources">Sid</a> source files include the
+		Ubuntu 26.04 LTS selects Resolute automatically.
+		The <a href="clemensoss-trixie.sources">Trixie</a>, <a href="clemensoss-sid.sources">Sid</a> and <a href="clemensoss-resolute.sources">Resolute</a> source files include the
 		<a href="clemensoss.asc">signing key</a>. Check the fingerprint against
 		a trusted copy before installing.</p>
 		<p><code>0348 DCD5 13A8 EB1A 0682 94A6 0D93 7BE8 B333 1CFD</code></p>
 		<p>The checksum check stops installation if the downloaded file differs from the expected copy.
 		The <a href="clemensoss.pref">APT preference</a> gives ClemensOSS priority <strong>200</strong>,
-		below Debian’s usual <strong>500</strong>. APT normally prefers Debian when both offer a package.
+		below the distribution’s usual <strong>500</strong>. APT normally prefers the distribution when both offer a package.
 		Existing Trixie users can keep <code>main</code> for OpenTVViewer, MOK Watch and TBS. For fingerprint support add <code>contrib</code>. For the camera also add <code>non-free</code>. Rerun setup to enable all three on Trixie.</p>
 		<pre><code>(
   set -e
@@ -48,13 +49,23 @@
   sudo apt install ca-certificates curl
   work=$(mktemp -d)
   cd "$work"
-  # Choose one suite. Change trixie to sid for Debian unstable.
+  # Set suite=sid for Debian unstable.
   suite=trixie
+  . /etc/os-release
+  if [ "$ID" = ubuntu ]; then
+    suite=$VERSION_CODENAME
+    if [ "$suite" != resolute ]; then
+      echo "Only Ubuntu 26.04 LTS is supported."
+      exit 1
+    fi
+  fi
   case "$suite" in
     trixie) file=clemensoss-trixie.sources
             checksum=31606a18155bda5d8dd6306ba9284835f1d474dee4c63da1653e77eee63a2ded ;;
     sid)    file=clemensoss-sid.sources
             checksum=3ada532e3403da5abab06c8208563b79c6820553cbb7092acbbf8eae1e395325 ;;
+    resolute) file=clemensoss-resolute.sources
+              checksum=59d8b994ac291b90d24429cc906e419e7ce852ffadd64f4779e9c97a04ab2f73 ;;
     *) exit 1 ;;
   esac
   curl -fsSLO "https://clemensoss.github.io/apt/$file"
@@ -66,7 +77,7 @@
 		<h2>2. Install a package</h2>
 		<p>Set <code>package</code> to one name below. APT installs its dependencies.</p>
 		<ul>
-			<li><code>opentvviewer</code> — Digital TV viewer for Trixie and Sid.</li>
+			<li><code>opentvviewer</code> — Digital TV viewer for Trixie, Sid and Resolute.</li>
 			<li><code>mok-watch</code> — Optional Secure Boot certificate monitor for Trixie and Sid.</li>
 			<li><code>tbs6985-dkms</code> — TBS 6985 driver. Trixie needs backports. Sid is build-tested only.</li>
 			<li><code>pb16250-fingerprint</code> — Dell Pro 16 Plus, Trixie only. Downloads Broadcom's proprietary driver and firmware from Dell.</li>
@@ -91,10 +102,12 @@ sudo apt update</code></pre>
 	<footer>
 		<a href="dists/trixie/InRelease">Trixie release</a>
 		<a href="dists/sid/InRelease">Sid release</a>
+		<a href="dists/resolute/InRelease">Resolute release</a>
 		<a href="dists/trixie/main/source/Sources">Trixie main sources</a>
 		<a href="dists/trixie/contrib/source/Sources">Trixie contrib sources</a>
 		<a href="dists/trixie/non-free/source/Sources">Trixie non-free sources</a>
 		<a href="dists/sid/main/source/Sources">Sid sources</a>
+		<a href="dists/resolute/main/source/Sources">Resolute sources</a>
 		<a href="https://github.com/ClemensOSS/apt/issues">Report a packaging issue</a>
 	</footer>
 </body>

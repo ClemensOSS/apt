@@ -1,4 +1,4 @@
-name: Publish Debian archive
+name: Publish Debian and Ubuntu archive
 
 on:
   push:

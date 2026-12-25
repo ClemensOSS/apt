@@ -48,6 +48,7 @@ def renderCatalog(path):
 	_, after = rest.split(end)
 	rows = latestPackages("Trixie", "pool", "clemensoss-trixie.sources")
 	rows.extend(latestPackages("Sid", "pool/sid", "clemensoss-sid.sources"))
+	rows.extend(latestPackages("Resolute", "pool/resolute", "clemensoss-resolute.sources"))
 	path.write_text(before + start + "\n" + packageTable(rows) + "\n" + end + after)
 
 

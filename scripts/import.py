@@ -30,7 +30,7 @@ def sourceFiles(directory, source, version):
 
 
 def importPackages(suite, directory, binaries):
-	root = Path("pool") if suite == "trixie" else Path("pool/sid")
+	root = Path("pool") if suite == "trixie" else Path("pool") / suite
 	pending = {}
 	for binary in binaries:
 		fields = subprocess.check_output([
@@ -65,7 +65,7 @@ def importPackages(suite, directory, binaries):
 
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser(description=__doc__)
-	parser.add_argument("suite", choices=["trixie", "sid"])
+	parser.add_argument("suite", choices=["trixie", "sid", "resolute"])
 	parser.add_argument("sources", type=Path)
 	parser.add_argument("binaries", type=Path, nargs="+")
 	args = parser.parse_args()

@@ -3,7 +3,7 @@ set -euo pipefail
 export LC_ALL=C
 
 mkdir site
-cp clemensoss.asc clemensoss.sources clemensoss-trixie.sources clemensoss-sid.sources clemensoss.pref index.html site/
+cp clemensoss.asc clemensoss.sources clemensoss-trixie.sources clemensoss-sid.sources clemensoss-resolute.sources clemensoss.pref index.html site/
 if [[ -d pool ]]
 then
 	if [[ -n $(find pool -type l -print -quit) ]]
@@ -16,15 +16,14 @@ fi
 python3 scripts/catalog.py site/index.html
 cd site
 mkdir -p pool
-for name in trixie sid
+for name in trixie sid resolute
 do
 	suite="dists/$name"
-	config=clemensoss-trixie.sources
+	config="clemensoss-$name.sources"
 	root=pool
-	if [[ "$name" == sid ]]
+	if [[ "$name" != trixie ]]
 	then
-		config=clemensoss-sid.sources
-		root=pool/sid
+		root="pool/$name"
 	fi
 	components=$(sed -n 's/^Components: //p' "$config")
 	for component in $components
