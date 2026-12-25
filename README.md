@@ -2,7 +2,7 @@
 
 [Installation guide](https://clemensoss.github.io/apt/) · [Report a problem](https://github.com/ClemensOSS/apt/issues)
 
-This archive distributes Debian packages from ClemensOSS projects. Each
+This archive distributes Debian and Ubuntu packages from ClemensOSS projects. Each
 package has its own licence and copyright notices in its source archive
 and under `/usr/share/doc/<package>/copyright` after installation.
 
@@ -10,38 +10,40 @@ and under `/usr/share/doc/<package>/copyright` after installation.
 
 | Install with `sudo apt install` | Suite | Requirements |
 | --- | --- | --- |
-| `opentvviewer` | Trixie, Sid | Digital TV viewer |
+| `opentvviewer` | Trixie, Sid, Resolute | Digital TV viewer |
 | `mok-watch` | Trixie, Sid | Optional Secure Boot certificate monitor. [Setup](https://github.com/ClemensOSS/mok-watch#setup-on-debian) |
 | `tbs6985-dkms` | Trixie, Sid | TBS 6985 PCIe card. Use the backports kernel on Trixie. Sid is build-tested only. |
 | `pb16250-fingerprint` | Trixie | Dell Pro 16 Plus, USB `0a5c:5865`. Stock kernel works. The installer fetches Broadcom's proprietary driver and firmware from Dell. |
 | `pb16250-camera` | Trixie | Dell Pro 16 Plus, OV05C10. Requires backports kernel and headers ≥ 7.3.4, Intel firmware and proprietary IPU6 libraries. |
 
-## Add the repository on Debian
+## Add the repository on Debian and Ubuntu
 
 Choose **one** suite on amd64. Keep `suite=trixie` for Debian 13 or set
 `suite=sid` for Debian unstable.
+The setup selects `resolute` on Ubuntu 26.04 LTS. Only OpenTVViewer targets Ubuntu.
 Each suite has its own signed indexes and matching source packages.
 
 **Already using Trixie?** Your existing `main` source still covers OpenTVViewer,
 MOK Watch and TBS. For fingerprint support add `contrib`. For the camera add
 both `contrib` and `non-free`. Edit the `Components` line in
 `/etc/apt/sources.list.d/clemensoss.sources` and run `sudo apt update`,
-or rerun the setup below to enable all three components. Sid uses only `main`.
+or rerun the setup below to enable all three components. Sid and Resolute use only `main`.
 The original [main-only source](https://clemensoss.github.io/apt/clemensoss.sources)
 remains available for Trixie. Install just one source file per system.
 
-| Debian | APT source | Main binaries | Main sources |
+| Distribution | APT source | Main binaries | Main sources |
 | --- | --- | --- | --- |
 | 13 (Trixie) | [clemensoss-trixie.sources](https://clemensoss.github.io/apt/clemensoss-trixie.sources) | [Trixie binaries](https://clemensoss.github.io/apt/dists/trixie/main/binary-amd64/Packages) | [Trixie source index](https://clemensoss.github.io/apt/dists/trixie/main/source/Sources) |
 | Unstable (Sid) | [clemensoss-sid.sources](https://clemensoss.github.io/apt/clemensoss-sid.sources) | [Sid binaries](https://clemensoss.github.io/apt/dists/sid/main/binary-amd64/Packages) | [Sid source index](https://clemensoss.github.io/apt/dists/sid/main/source/Sources) |
+| Ubuntu 26.04 LTS (Resolute) | [clemensoss-resolute.sources](https://clemensoss.github.io/apt/clemensoss-resolute.sources) | [Resolute binaries](https://clemensoss.github.io/apt/dists/resolute/main/binary-amd64/Packages) | [Resolute source index](https://clemensoss.github.io/apt/dists/resolute/main/source/Sources) |
 
 The source file includes its signing key. The `sha256sum` line checks the
 download against the expected checksum. If it differs, the commands stop
 before installing the file. Verify the key fingerprint independently.
 
 The [APT preference](https://clemensoss.github.io/apt/clemensoss.pref) below
-gives ClemensOSS **priority 200**, below Debian’s usual **500**. When both
-archives offer a package, APT normally prefers Debian. See [Debian’s pinning rules](https://manpages.debian.org/trixie/apt/apt_preferences.5.en.html)
+gives ClemensOSS **priority 200**, below the distribution’s usual **500**. When both
+archives offer a package, APT normally prefers the distribution. See [Debian’s pinning rules](https://manpages.debian.org/trixie/apt/apt_preferences.5.en.html)
 for custom priorities and target releases.
 
 ```sh
@@ -51,13 +53,23 @@ for custom priorities and target releases.
   sudo apt install ca-certificates curl
   work=$(mktemp -d)
   cd "$work"
-  # Choose one suite. Change trixie to sid for Debian unstable.
+  # Set suite=sid for Debian unstable.
   suite=trixie
+  . /etc/os-release
+  if [ "$ID" = ubuntu ]; then
+    suite=$VERSION_CODENAME
+    if [ "$suite" != resolute ]; then
+      echo "Only Ubuntu 26.04 LTS is supported."
+      exit 1
+    fi
+  fi
   case "$suite" in
     trixie) file=clemensoss-trixie.sources
             checksum=31606a18155bda5d8dd6306ba9284835f1d474dee4c63da1653e77eee63a2ded ;;
     sid)    file=clemensoss-sid.sources
             checksum=3ada532e3403da5abab06c8208563b79c6820553cbb7092acbbf8eae1e395325 ;;
+    resolute) file=clemensoss-resolute.sources
+              checksum=59d8b994ac291b90d24429cc906e419e7ce852ffadd64f4779e9c97a04ab2f73 ;;
     *) exit 1 ;;
   esac
   curl -fsSLO "https://clemensoss.github.io/apt/$file"
@@ -100,7 +112,7 @@ sudo apt install "$package"
   user. Allow any firmware update to finish before enabling fingerprint login
   with `sudo pam-auth-update`.
 
-All installed packages receive updates through the usual Debian commands.
+All installed packages receive updates through the usual APT commands.
 
 ```sh
 sudo apt update
@@ -171,7 +183,7 @@ The list shows the latest published version of each package per suite.
 
 ## Publish another package
 
-1. Build and test on the target Debian suite. Use a unique, increasing Debian
+1. Build and test on the target suite. Use a unique, increasing Debian
    version. Include a matching source package and check redistribution
    rights before uploading. Everything in the pool is public.
 2. For a reviewed release, run `bash scripts/release.sh PROJECT vX.Y.Z`
@@ -182,7 +194,7 @@ The list shows the latest published version of each package per suite.
    The importer checks source checksums and rejects changes to published files.
    For manual imports, place the binary files (`amd64` or `all`), the `.dsc` and **all** source
    files referenced by it in `pool/<component>/<initial>/<source-name>/` for Trixie
-   or `pool/sid/main/<initial>/<source-name>/` for Sid. Use the
+   or `pool/<suite>/main/<initial>/<source-name>/` for Sid and Resolute. Use the
    first four letters for source names beginning with `lib`. For example,
    a native package named `example` uses `pool/main/e/example/`.
 3. Review the complete pool diff and merge the release into `main`. Keep earlier releases intact.
